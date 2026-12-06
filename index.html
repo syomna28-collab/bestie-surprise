@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #ffc0d9, #ff8fab, #ffd6e7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Background */
+
+        .sparkle {
+            position: fixed;
+            color: white;
+            font-size: 20px;
+            animation: sparkle 3s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            from {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Main container */
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #a4134d;
+            font-size: 32px;
+        }
+
+        p {
+            color: #b52b5d;
+            font-size: 17px;
+        }
+
+        /* Envelope */
+
+        .envelope {
+            width: 220px;
+            height: 150px;
+            background: #ffb6ce;
+            margin: 70px auto 20px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px #c94b7655;
+            transition: 0.5s;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 90px solid #ff8fb3;
+            z-index: 3;
+            transform-origin: top;
+            transition: 0.7s;
+        }
+
+        .envelope::after {
+            content: "❤️";
+            position: absolute;
+            top: 50px;
+            left: 85px;
+            font-size: 45px;
+            z-index: 4;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .click-text {
+            color: #a4134d;
+            font-size: 18px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            to {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Quiz box */
+
+        .quiz {
+            display: none;
+            background: #fff5f9;
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 35px #c94b7655;
+            animation: appear 1s;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .quiz h1 {
+            font-size: 29px;
+        }
+
+        input {
+            width: 90%;
+            padding: 15px;
+            border: 2px solid #ff8fab;
+            border-radius: 15px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 15px;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #d6336c;
+        }
+
+        button {
+            background: #ff4d88;
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d6336c;
+            transform: scale(1.08);
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        #message {
+            font-size: 16px;
+        }
+
+        /* Floating hearts */
+
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+            z-index: 10;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            .quiz {
+                padding: 25px 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Opening screen -->
+
+        <div id="intro">
+
+            <h1>I have a question for you... 💌</h1>
+
+            <h2 style="color:#a4134d;">Ready? ❤️</h2>
+
+            <div class="envelope" onclick="openEnvelope()"></div>
+
+            <div class="click-text">
+                Click the envelope! 💗
+            </div>
+
+        </div>
+
+
+        <!-- Question screen -->
+
+        <div class="quiz" id="quiz">
+
+            <h1>Who do I love the most? 💗</h1>
+
+            <p>Let's see if you know the answer!</p>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name..."
+                onkeydown="if(event.key === 'Enter') checkName()"
+            >
+
+            <br>
+
+            <button onclick="checkName()">
+                Submit ❤️
+            </button>
+
+            <div id="result"></div>
+
+            <div id="message"></div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Change this to your friend's name
+
+        let correctName = "jessy";
+
+
+        // Open envelope
+
+        function openEnvelope() {
+
+            document.querySelector(".envelope").classList.add("open");
+
+            setTimeout(function() {
+
+                document.getElementById("intro").style.display = "none";
+
+                document.getElementById("quiz").style.display = "block";
+
+                createHearts(15);
+
+            }, 700);
+
+        }
+
+
+        // Check the entered name
+
+        function checkName() {
+
+            let name = document.getElementById("name").value.trim();
+
+            let result = document.getElementById("result");
+
+            let message = document.getElementById("message");
+
+
+            if (name.toLowerCase() === correctName.toLowerCase()) {
+
+                result.innerHTML = "YOU ARE RIGHT!! 🥹❤️";
+
+                message.innerHTML = 
+                message.innerHTML = `"I knew you'd get it! You're my favorite person! 💗"
+    I love you so much! ❤️ <br><br>
+
+    You're the most precious person in my life. 💗 <br><br>
+
+    Thank you for always being there for me, 
+    through everything. <br><br>
+
+    I hope you'll always stay my sister, 
+    not just by heart, but forever. 🫂💕 <br><br>
+
+    I love you endlessly hayatyyyy! ❤️
+`;
+
+                result.style.color = "#e91e63";
+
+                createHearts(100);
+
+            }
+
+            else {
+
+                result.innerHTML = "WRONG! TRY AGAIN! 💔";
+
+                message.innerHTML = "Think again... you know me well! 😉";
+
+                result.style.color = "#b52b5d";
+
+                createHearts(10);
+
+            }
+
+        }
+
+
+        // Create floating hearts
+
+        function createHearts(amount) {
+
+            let hearts = ["❤️", "💕", "💗", "💖", "💘", "💝", "♥️", "🩷"];
+
+            for (let i = 0; i < amount; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.fontSize = (20 + Math.random() * 35) + "px";
+
+                heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(function() {
+
+                    heart.remove();
+
+                }, 6000);
+
+            }
+
+        }
+
+
+        // Background sparkles
+
+        for (let i = 0; i < 30; i++) {
+
+            let sparkle = document.createElement("div");
+
+            sparkle.className = "sparkle";
+
+            sparkle.innerHTML = "✦";
+
+            sparkle.style.left = Math.random() * 100 + "vw";
+
+            sparkle.style.top = Math.random() * 100 + "vh";
+
+            sparkle.style.animationDelay = Math.random() * 3 + "s";
+
+            document.body.appendChild(sparkle);
+
+        }
+
+    </script>
+
+</body>
+</html>
